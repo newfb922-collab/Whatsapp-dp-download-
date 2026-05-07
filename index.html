@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp DP Fetcher | Rehan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styling */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body {
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Tech Heading */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .main-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.5rem, 6vw, 2.5rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5, #00d2ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.5));
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* Card Container */
+        .card {
+            background: rgba(15, 15, 25, 0.7);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            width: 100%;
+            max-width: 450px; /* Card width slightly adjusted */
+            text-align: center;
+        }
+
+        .note-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 3px solid #00d2ff;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            text-align: left;
+            border-radius: 10px;
+            color: #b0b0c0;
+        }
+
+        /* Long Pill-Shaped Input (Left to Right Alignment) */
+        input {
+            width: 94%; /* Isse border line se thoda sa kam (but long) rakha gaya hai */
+            padding: 14px 25px;
+            border-radius: 50px;
+            border: 1px solid #2a2a40;
+            background: #050508;
+            color: #00d2ff;
+            font-size: 1rem;
+            outline: none;
+            margin: 0 auto 20px auto;
+            display: block;
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        input:focus {
+            border-color: #00d2ff;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Rounded Button - Compactly aligned with input */
+        button {
+            width: 85%;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        button:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        #output { margin-top: 25px; display: none; }
+
+        .dp-frame {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto;
+            border: 2px solid #00d2ff;
+            padding: 5px;
+            border-radius: 20px;
+        }
+
+        .dp-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* Floating Branding (Small & Right Corner) */
+        #rehan-branding {
+            position: fixed;
+            bottom: 20px;
+            right: 15px;
+            background: rgba(0, 210, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 50px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: fit-content;
+        }
+
+        #rehan-branding:hover {
+            background: #00d2ff;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            margin-top: 35px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            color: #444;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .loader {
+            display: none;
+            width: 35px;
+            height: 35px;
+            border: 3px solid rgba(0, 210, 255, 0.1);
+            border-top: 3px solid #00d2ff;
+            border-radius: 50%;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="brand-header animate__animated animate__fadeInDown">
+    <h1 class="main-heading">REHAN SCRAPER</h1>
+    <div style="font-family: 'Orbitron'; font-size: 0.7rem; color: #3a7bd5; letter-spacing: 5px;">WHATSAPP EDITION</div>
+</div>
+
+<div class="card animate__animated animate__zoomIn">
+    <div class="note-box">
+        <b>NOTE:</b> Number enter karein country code ke saath (e.g. 923...) public DP fetch karne ke liye.
+    </div>
+
+    <input type="text" id="waNum" placeholder="PHONE NUMBER" maxlength="15">
+
+    <button onclick="getDP()">FETCH NOW</button>
+
+    <div class="loader" id="loading"></div>
+
+    <div id="output">
+        <div class="dp-frame">
+            <img id="profilePic" src="" alt="Fetched DP">
+        </div>
+        <p style="margin-top:12px; font-family: 'Orbitron'; font-size: 0.75rem; color: #00d2ff;" id="numDisplay"></p>
+        <a id="saveBtn" href="#" target="_blank" style="color: #fff; text-decoration: none; font-size: 0.7rem; margin-top: 10px; display: inline-block; border-bottom: 1px solid #3a7bd5; font-family: 'Orbitron';">[ DOWNLOAD ]</a>
+    </div>
+</div>
+
+<div class="footer">
+    V2.0 // BY REHAN // 2026
+</div>
+
+<div id="rehan-branding" onclick="window.open('https://wa.me/923116071073')">
+    🚀 Hosted by <b>REHAN</b>
+</div>
+
+<script>
+    function getDP() {
+        const input = document.getElementById('waNum').value.trim();
+        const output = document.getElementById('output');
+        const loader = document.getElementById('loading');
+        const img = document.getElementById('profilePic');
+        const statusText = document.getElementById('numDisplay');
+        const saveBtn = document.getElementById('saveBtn');
+
+        if (!input) {
+            alert("Number daalna lazmi hai!");
+            return;
+        }
+
+        loader.style.display = "block";
+        output.style.display = "none";
+
+        const apiUrl = `https://unavatar.io/whatsapp/${input}`;
+
+        const tempImg = new Image();
+        tempImg.src = apiUrl;
+
+        tempImg.onload = function() {
+            loader.style.display = "none";
+            img.src = apiUrl;
+            statusText.innerText = "> DATA_FOUND: +" + input;
+            saveBtn.href = apiUrl;
+            output.style.display = "block";
+        };
+
+        tempImg.onerror = function() {
+            loader.style.display = "none";
+            alert("Error: Profile mil nahi saki!");
+        };
+    }
+</script>
+
+</body>
+</html>
